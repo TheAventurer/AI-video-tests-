@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:300;src:url(fonts/fraunces-latin-300-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:400;src:url(fonts/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2)}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;src:url(fonts/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
+@font-face{font-family:InterL;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:InterL;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:InterL;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:InterL;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+body{margin:0;background:#000}
+</style></head><body>
+<div style="font-family:Fraunces;position:absolute;opacity:0.01">a<i>a</i><b style="font-weight:600">a</b><span style="font-weight:300">a</span></div>
+<div style="font-family:Cormorant;position:absolute;opacity:0.01">a<i>a</i><b>a</b></div>
+<div style="font-family:InterL;position:absolute;opacity:0.01">a<b>a</b><span style="font-weight:500">a</span><span style="font-weight:600">a</span></div>
+<script src="src/lib.js"></script>
+<script src="src/post.js"></script>
+<script src="src/film.js"></script>
+<script src="src/chars.js"></script>
+<script src="src/people.js"></script>
+<script src="src/rigs.js"></script>
+<script src="src/env.js"></script>
+<script src="src/scenes/s01_establish.js"></script>
+<script src="src/scenes/s02_tracking.js"></script>
+<script src="src/scenes/s03_interior.js"></script>
+<script src="src/scenes/s08_tavernier.js"></script>
+<script src="src/scenes/s10_stairs.js"></script>
+<script src="src/scenes/s11_bedroom.js"></script>
+<script src="src/scenes/test.js"></script>
+<script>
+window.boot = async () => {
+  const fams = ['300 20px Fraunces','400 20px Fraunces','600 20px Fraunces','italic 400 20px Fraunces','500 20px Cormorant','600 20px Cormorant','italic 500 20px Cormorant','italic 600 20px Cormorant','400 20px InterL','500 20px InterL','600 20px InterL','700 20px InterL'];
+  await Promise.all(fams.map(f => document.fonts.load(f)));
+  const tn = location.hash.slice(1); if (tn && window.TESTS[tn]) { SHOTS.length = 0; addShot(window.TESTS[tn]); }
+  FILM.init();
+  return { total: FILM.total, shots: SHOTS.map(s => [s.name, s.start, s.dur]) };
+};
+window.frameJPEG = (f, q) => { try { FILM.render(f); } catch (e) { throw new Error(e.stack); } return FILM.out.toDataURL('image/jpeg', q || 0.94); };
+window.framePNG = (f, scale) => {
+  const o = FILM.render(f); if (!scale || scale === 1) return o.toDataURL('image/png');
+  const c = mkCanvas(W * scale, H * scale); const x = ctxOf(c); x.imageSmoothingQuality = 'high'; x.drawImage(o, 0, 0, c.width, c.height); return c.toDataURL('image/png');
+};
+</script></body></html>
